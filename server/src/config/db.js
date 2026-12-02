@@ -29,7 +29,11 @@ export async function connectDB() {
   }
 
   mongoose.set("strictQuery", true);
-  await mongoose.connect(uri, { dbName: "lovaction" });
+  await mongoose.connect(uri, {
+    dbName: "lovaction",
+    serverSelectionTimeoutMS: 10000,
+    connectTimeoutMS: 10000,
+  });
   console.log(`  MongoDB connected: ${mongoose.connection.host}`);
 
   return uri;
