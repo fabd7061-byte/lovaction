@@ -1,10 +1,15 @@
 import fs from "fs";
+import os from "os";
 import path from "path";
 import crypto from "crypto";
 import multer from "multer";
 import { env } from "../config/env.js";
 
-const uploadDir = path.resolve(process.cwd(), env.uploadDir);
+// Vercel's deployment filesystem is read-only. /tmp is writable but ephemeral;
+// local development continues to use the configured project upload directory.
+const uploadDir = process.env.VERCEL
+  ? path.join(os.tmpdir(), "lovaction-uploads")
+  : path.resolve(process.cwd(), env.uploadDir);
 fs.mkdirSync(uploadDir, { recursive: true });
 
 const allowed = new Map([
