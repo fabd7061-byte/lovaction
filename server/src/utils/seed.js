@@ -248,7 +248,7 @@ async function insertDated(Model, docs) {
   await Model.collection.insertMany(withTimestamps, { ordered: false });
 }
 
-async function syncLocalMedia() {
+export async function syncLocalMedia() {
   // Remove the original seeded Unsplash gallery records. User-uploaded
   // records and the supplied local images are preserved.
   await GalleryItem.deleteMany({ imageUrl: /^https:\/\/images\.unsplash\.com\// });

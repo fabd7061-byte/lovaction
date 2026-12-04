@@ -1,7 +1,7 @@
 import { env } from "./config/env.js";
 import app from "./app.js";
 import { connectDB, disconnectDB } from "./config/db.js";
-import { seedDatabase } from "./utils/seed.js";
+import { seedDatabase, syncLocalMedia } from "./utils/seed.js";
 
 async function start() {
   console.log("\n  LOVACTION MINISTRIES — API");
@@ -14,6 +14,13 @@ async function start() {
       await seedDatabase();
     } catch (err) {
       console.error("Demo seeding failed:", err);
+    }
+  } else {
+    try {
+      await syncLocalMedia();
+      console.log("  Local gallery media synchronized");
+    } catch (err) {
+      console.error("Local media sync failed:", err);
     }
   }
 
