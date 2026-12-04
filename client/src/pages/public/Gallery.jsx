@@ -1,57 +1,25 @@
-import { useEffect, useState } from "react";
+import { useMemo, useState } from "react";
 import { Images, Maximize2 } from "lucide-react";
 import Lightbox from "../../components/Lightbox.jsx";
-import { EmptyState, Pagination } from "../../components/ui/Feedback.jsx";
+import { EmptyState } from "../../components/ui/Feedback.jsx";
 import { useLanguage } from "../../context/LanguageContext.jsx";
 import usePageMeta from "../../utils/usePageMeta.js";
-import api from "../../services/api.js";
-
-const PAGE_SIZE = 24;
+import { GALLERY_ITEMS } from "../../data/gallery.js";
 
 export default function Gallery() {
   const { t } = useLanguage();
-  const [items, setItems] = useState([]);
-  const [albums, setAlbums] = useState([]);
-  const [albumCounts, setAlbumCounts] = useState([]);
   const [album, setAlbum] = useState("all");
-  const [page, setPage] = useState(1);
-  const [pagination, setPagination] = useState({ page: 1, pages: 1, total: 0, limit: PAGE_SIZE });
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState("");
   const [lightbox, setLightbox] = useState(null);
 
   usePageMeta(t("nav.gallery"));
 
-  useEffect(() => {
-    setPage(1);
-  }, [album]);
+  const albums = useMemo(() => [...new Set(GALLERY_ITEMS.map((item) => item.album))], []);
+  const items = useMemo(
+    () => (album === "all" ? GALLERY_ITEMS : GALLERY_ITEMS.filter((item) => item.album === album)),
+    [album]
+  );
 
-  useEffect(() => {
-    let cancelled = false;
-    setLoading(true);
-    setError("");
-    api
-      .get("/gallery", { params: { album, page, limit: PAGE_SIZE } })
-      .then(({ data }) => {
-        if (cancelled) return;
-        setItems(data.items || []);
-        setAlbums(data.albums || []);
-        setAlbumCounts(data.albumCounts || []);
-        setPagination(data.pagination || { page, pages: 1, total: 0, limit: PAGE_SIZE });
-      })
-      .catch(() => {
-        if (!cancelled) setError(t("common.errorText"));
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, [album, page, t]);
-
-  const countFor = (name) =>
-    albumCounts.find((entry) => entry.album === name)?.count || 0;
+  const countFor = (name) => GALLERY_ITEMS.filter((item) => item.album === name).length;
 
   return (
     <div>
@@ -103,22 +71,7 @@ export default function Gallery() {
 
       <section className="py-10 sm:py-14">
         <div className="container-page">
-          {loading ? (
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-              {Array.from({ length: 12 }).map((_, index) => (
-                <div
-                  key={index}
-                  className={`animate-pulse rounded-2xl bg-ink/[0.06] ${
-                    index % 7 === 0 ? "aspect-[3/4]" : "aspect-[4/3]"
-                  }`}
-                />
-              ))}
-            </div>
-          ) : error ? (
-            <p className="rounded-2xl border border-crimson/15 bg-crimson/[0.04] px-5 py-10 text-center text-[13px] text-crimson">
-              {error}
-            </p>
-          ) : items.length === 0 ? (
+          {items.length === 0 ? (
             <div className="rounded-3xl border border-ink/[0.06] bg-white shadow-soft">
               <EmptyState icon={Images} title={t("gallery.emptyTitle")} text={t("gallery.empty")} />
             </div>
@@ -127,7 +80,7 @@ export default function Gallery() {
               <div className="grid auto-rows-[180px] grid-cols-2 gap-3 sm:auto-rows-[210px] sm:grid-cols-3 lg:grid-cols-4">
                 {items.map((item, index) => (
                   <button
-                    key={item._id}
+                    key={item.id}
                     type="button"
                     onClick={() => setLightbox(index)}
                     className={`group relative overflow-hidden rounded-2xl text-left ${
@@ -155,13 +108,6 @@ export default function Gallery() {
                   </button>
                 ))}
               </div>
-              <Pagination
-                page={pagination.page}
-                pages={pagination.pages}
-                total={pagination.total}
-                limit={pagination.limit}
-                onChange={setPage}
-              />
             </>
           )}
         </div>

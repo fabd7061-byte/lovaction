@@ -25,6 +25,7 @@ import { useSite } from "../../context/SiteContext.jsx";
 import { formatNumber } from "../../utils/format.js";
 import usePageMeta from "../../utils/usePageMeta.js";
 import api from "../../services/api.js";
+import { GALLERY_ITEMS } from "../../data/gallery.js";
 
 const IMAGE = {
   hero: "https://images.unsplash.com/photo-1509099836639-18ba1795216d?auto=format&fit=crop&w=1200&q=80",
@@ -57,7 +58,7 @@ export default function Home() {
   const { t } = useLanguage();
   const { stats, settings } = useSite();
   const [news, setNews] = useState([]);
-  const [photos, setPhotos] = useState([]);
+  const photos = GALLERY_ITEMS;
   const [loading, setLoading] = useState(true);
   const [lightbox, setLightbox] = useState(null);
 
@@ -66,13 +67,11 @@ export default function Home() {
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      const [newsRes, galleryRes] = await Promise.allSettled([
+      const [newsRes] = await Promise.allSettled([
         api.get("/news", { params: { limit: 3 } }),
-        api.get("/gallery", { params: { limit: 6 } }),
       ]);
       if (cancelled) return;
       if (newsRes.status === "fulfilled") setNews(newsRes.value.data.items || []);
-      if (galleryRes.status === "fulfilled") setPhotos(galleryRes.value.data.items || []);
       setLoading(false);
     })();
     return () => {
@@ -333,7 +332,7 @@ export default function Home() {
               <div className="grid auto-rows-[180px] grid-cols-2 gap-3 md:grid-cols-4">
                 {photos.slice(0, 5).map((photo, index) => (
                   <button
-                    key={photo._id}
+                    key={photo.id}
                     type="button"
                     onClick={() => setLightbox(index)}
                     className={`group relative overflow-hidden rounded-2xl ${
