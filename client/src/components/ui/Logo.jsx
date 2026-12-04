@@ -33,31 +33,13 @@ export default function Logo({
   size = 44,
   className = "",
 }) {
-  const isDark = theme === "dark";
-  const actionColor = isDark ? "text-cream" : "text-ink";
-
   return (
-    <span className={`inline-flex items-center gap-3 ${className}`}>
-      <LogoMark size={size} />
-      <span className="flex flex-col leading-none">
-        <span className={`font-display text-[22px] font-semibold tracking-[-0.035em] ${actionColor}`}>
-          <span className="text-crimson">LOV</span>ACTION
-        </span>
-        <span
-          className={`mt-1 flex items-center gap-1.5 text-[8.5px] font-semibold uppercase tracking-[0.38em] ${
-            isDark ? "text-gold-light" : "text-gold-dark"
-          }`}
-        >
-          <span className={`h-px w-3 ${isDark ? "bg-gold/60" : "bg-gold/50"}`} />
-          Ministries
-          <span className={`h-px w-3 ${isDark ? "bg-gold/60" : "bg-gold/50"}`} />
-        </span>
-        {!compact && showMotto && (
-          <span className={`font-script mt-1.5 text-[13px] leading-none ${isDark ? "text-cream/55" : "text-ink/50"}`}>
-            Love in Action, Hope for All.
-          </span>
-        )}
-      </span>
-    </span>
+    <img
+      src="/images/lovaction-logo.png"
+      alt="Lovaction Ministries"
+      width={size}
+      height={size}
+      className={`shrink-0 object-contain ${className}`}
+    />
   );
 }
