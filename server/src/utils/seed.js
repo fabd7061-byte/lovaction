@@ -193,22 +193,22 @@ const NEWS_ITEMS = [
 ];
 
 const GALLERY = [
-  { title: "New exercise books for P1 learners", album: "School Support", imageUrl: IMG.classroom, caption: "Volunteers prepare exercise books before the start of the second term.", daysAgo: 2 },
-  { title: "Backpacks ready for the new term", album: "School Support", imageUrl: IMG.kids, caption: "Bags, uniforms and shoeboxes sorted by size for 40 children.", daysAgo: 5 },
-  { title: "Reading hour at the community centre", album: "School Support", imageUrl: IMG.books, caption: "Saturday reading hour — the quietest and loudest part of our week.", daysAgo: 12 },
-  { title: "School-fee support envelopes", album: "School Support", imageUrl: IMG.school, caption: "Every envelope reviewed and recorded before distribution.", daysAgo: 36 },
-  { title: "Saturday community clean-up", album: "Community Activities", imageUrl: IMG.volunteers, caption: "Members and neighbours cleaning the shared paths around the market.", daysAgo: 1 },
-  { title: "Neighbours sharing a meal", album: "Community Activities", imageUrl: IMG.children, caption: "A simple shared meal after the clean-up.", daysAgo: 8 },
-  { title: "Children at play", album: "Community Activities", imageUrl: IMG.kids3, caption: "No programme, no camera directions — just a happy afternoon.", daysAgo: 18 },
-  { title: "Home visit in Nyamirambo", album: "Outreach Activities", imageUrl: IMG.child2, caption: "Listening to families during our monthly home-visit Saturday.", daysAgo: 9 },
-  { title: "Delivering basic supplies", album: "Outreach Activities", imageUrl: IMG.volunteer, caption: "Soap, flour and cooking oil delivered to four households.", daysAgo: 16 },
-  { title: "Listening to family needs", album: "Outreach Activities", imageUrl: IMG.child, caption: "A quiet conversation on a front step can reveal what a form cannot.", daysAgo: 25 },
-  { title: "Monthly volunteer planning", album: "Meetings", imageUrl: IMG.meeting, caption: "Planning school visits, transport and referral follow-ups.", daysAgo: 6 },
-  { title: "Committee review session", album: "Meetings", imageUrl: IMG.meeting2, caption: "The review committee goes through membership applications together.", daysAgo: 20 },
-  { title: "Love in Action community day", album: "Events", imageUrl: IMG.kids2, caption: "The last community day brought over 100 neighbours together.", daysAgo: 45 },
-  { title: "Welcoming our newest members", album: "Members", imageUrl: IMG.students, caption: "New members at the monthly welcome circle.", daysAgo: 3 },
-  { title: "Annual prayer breakfast", album: "Events", imageUrl: IMG.graduation, caption: "A morning of gratitude and planning for the year ahead.", daysAgo: 60, status: "draft" },
-  { title: "Classroom support in Huye", album: "School Support", imageUrl: IMG.class2, caption: "Members visited a partner school in Huye to review support needs.", daysAgo: 55, status: "draft" },
+  { title: "New exercise books for P1 learners", album: "School Support", imageUrl: "/images/lovaction-logo.png", caption: "Volunteers prepare exercise books before the start of the second term.", daysAgo: 2 },
+  { title: "Backpacks ready for the new term", album: "School Support", imageUrl: "/images/ministry-outreach.jpeg", caption: "Bags, uniforms and shoeboxes sorted by size for 40 children.", daysAgo: 5 },
+  { title: "Reading hour at the community centre", album: "School Support", imageUrl: "/images/ihirwe-gift.jpeg", caption: "Saturday reading hour — the quietest and loudest part of our week.", daysAgo: 12 },
+  { title: "School-fee support envelopes", album: "School Support", imageUrl: "/images/child-one.jpeg", caption: "Every envelope reviewed and recorded before distribution.", daysAgo: 36 },
+  { title: "Saturday community clean-up", album: "Community Activities", imageUrl: "/images/child-two.jpeg", caption: "Members and neighbours cleaning the shared paths around the market.", daysAgo: 1 },
+  { title: "Neighbours sharing a meal", album: "Community Activities", imageUrl: "/images/youth-group.jpeg", caption: "A simple shared meal after the clean-up.", daysAgo: 8 },
+  { title: "Children at play", album: "Community Activities", imageUrl: "/images/ministry-outreach.jpeg", caption: "No programme, no camera directions — just a happy afternoon.", daysAgo: 18 },
+  { title: "Home visit in Nyamirambo", album: "Outreach Activities", imageUrl: "/images/child-one.jpeg", caption: "Listening to families during our monthly home-visit Saturday.", daysAgo: 9 },
+  { title: "Delivering basic supplies", album: "Outreach Activities", imageUrl: "/images/child-two.jpeg", caption: "Soap, flour and cooking oil delivered to four households.", daysAgo: 16 },
+  { title: "Listening to family needs", album: "Outreach Activities", imageUrl: "/images/youth-group.jpeg", caption: "A quiet conversation on a front step can reveal what a form cannot.", daysAgo: 25 },
+  { title: "Monthly volunteer planning", album: "Meetings", imageUrl: "/images/ministry-outreach.jpeg", caption: "Planning school visits, transport and referral follow-ups.", daysAgo: 6 },
+  { title: "Committee review session", album: "Meetings", imageUrl: "/images/ihirwe-gift.jpeg", caption: "The review committee goes through membership applications together.", daysAgo: 20 },
+  { title: "Love in Action community day", album: "Events", imageUrl: "/images/child-one.jpeg", caption: "The last community day brought over 100 neighbours together.", daysAgo: 45 },
+  { title: "Welcoming our newest members", album: "Members", imageUrl: "/images/youth-group.jpeg", caption: "New members at the monthly welcome circle.", daysAgo: 3 },
+  { title: "Annual prayer breakfast", album: "Events", imageUrl: "/images/lovaction-logo.png", caption: "A morning of gratitude and planning for the year ahead.", daysAgo: 60, status: "draft" },
+  { title: "Classroom support in Huye", album: "School Support", imageUrl: "/images/ministry-outreach.jpeg", caption: "Members visited a partner school in Huye to review support needs.", daysAgo: 55, status: "draft" },
 ];
 
 const CONTACTS = [
@@ -248,9 +248,39 @@ async function insertDated(Model, docs) {
   await Model.collection.insertMany(withTimestamps, { ordered: false });
 }
 
+async function syncLocalMedia() {
+  // Remove the original seeded Unsplash gallery records. User-uploaded
+  // records and the supplied local images are preserved.
+  await GalleryItem.deleteMany({ imageUrl: /^https:\/\/images\.unsplash\.com\// });
+
+  await GalleryItem.bulkWrite(
+    GALLERY.map((item) => ({
+      updateOne: {
+        filter: { title: item.title },
+        update: {
+          $set: {
+            caption: item.caption,
+            imageUrl: item.imageUrl,
+            album: item.album,
+            status: item.status || "published",
+          },
+          $setOnInsert: { createdAt: new Date(), updatedAt: new Date() },
+        },
+        upsert: true,
+      },
+    }))
+  );
+
+  await News.updateOne(
+    { title: "Hope on the first day of school" },
+    { $set: { coverImage: "/images/child-one.jpeg" } }
+  );
+}
+
 export async function seedDatabase({ reset = false } = {}) {
   const existing = await User.countDocuments();
   if (existing > 0 && !reset) {
+    await syncLocalMedia();
     console.log("  Seed skipped — database already has data.");
     return false;
   }
