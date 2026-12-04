@@ -20,3 +20,13 @@ npm run dev
 The API runs at `http://localhost:5000/api` and the client at `http://localhost:5173`.
 
 Set `SEED_DEMO_DATA=false` in `server/.env` to disable demo-data seeding.
+
+## Local demo accounts
+
+These accounts are for local/demo environments only. Change or remove them before using the application in production.
+
+| Role | Email | Password |
+| --- | --- | --- |
+| Founder | `founder@lovaction.org` | `Founder@2026` |
+| Administrator | `admin@lovaction.org` | `Admin@2026` |
+| Member | `jean.mugisha@lovaction.org` | `Member@2026` |

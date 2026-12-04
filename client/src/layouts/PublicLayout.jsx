@@ -72,7 +72,7 @@ export default function PublicLayout() {
       <header className="sticky top-0 z-50 border-b border-white/[0.06] bg-ink/95 backdrop-blur-xl">
         <div className="container-page flex h-[76px] items-center justify-between gap-4">
           <Link to="/" aria-label="Lovaction Ministries home" className="shrink-0">
-            <Logo size={40} theme="dark" showMotto={false} />
+            <Logo size={40} theme="dark" showMotto={false} showName />
           </Link>
 
           <nav className="hidden items-center gap-1 xl:flex">

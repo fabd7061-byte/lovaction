@@ -350,12 +350,6 @@ export default {
   "login.submitting": "Signing in…",
   "login.noAccount": "Not yet a member?",
   "login.apply": "Apply to join",
-  "login.demoTitle": "Demo accounts",
-  "login.demoHint": "Use these to explore the platform, or sign in with your own member account.",
-  "login.founderDemo": "Founder",
-  "login.adminDemo": "Administrator",
-  "login.memberDemo": "Member",
-  "login.fill": "Use this account",
   "login.error": "We could not sign you in.",
 
   "footer.explore": "Explore",

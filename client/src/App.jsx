@@ -1,7 +1,10 @@
+import { useEffect, useState } from "react";
 import { Route, Routes } from "react-router-dom";
 import PublicLayout from "./layouts/PublicLayout.jsx";
 import DashboardLayout from "./layouts/DashboardLayout.jsx";
 import { AdminRoute, GuestRoute, MemberRoute } from "./components/RouteGuards.jsx";
+import PwaInstallPrompt from "./components/PwaInstallPrompt.jsx";
+import SplashScreen from "./components/SplashScreen.jsx";
 
 import Home from "./pages/public/Home.jsx";
 import About from "./pages/public/About.jsx";
@@ -38,9 +41,19 @@ import AdminAudit from "./pages/admin/Audit.jsx";
 import AdminSettings from "./pages/admin/Settings.jsx";
 
 export default function App() {
+  const [splashVisible, setSplashVisible] = useState(true);
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => setSplashVisible(false), 1700);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   return (
-    <Routes>
-      <Route element={<PublicLayout />}>
+    <>
+      {splashVisible && <SplashScreen />}
+      <PwaInstallPrompt />
+      <Routes>
+        <Route element={<PublicLayout />}>
         <Route index element={<Home />} />
         <Route path="about" element={<About />} />
         <Route path="news" element={<PublicNews />} />
@@ -51,9 +64,9 @@ export default function App() {
         <Route path="join" element={<Join />} />
         <Route path="contact" element={<Contact />} />
         <Route path="*" element={<NotFound />} />
-      </Route>
+        </Route>
 
-      <Route
+        <Route
         path="/login"
         element={
           <GuestRoute>
@@ -77,9 +90,9 @@ export default function App() {
         <Route path="ranking" element={<MemberRanking />} />
         <Route path="profile" element={<MemberProfile />} />
         <Route path="settings" element={<MemberSettings />} />
-      </Route>
+        </Route>
 
-      <Route
+        <Route
         path="/admin"
         element={
           <AdminRoute>
@@ -100,7 +113,8 @@ export default function App() {
         <Route path="reports" element={<AdminReports />} />
         <Route path="audit" element={<AdminAudit />} />
         <Route path="settings" element={<AdminSettings />} />
-      </Route>
-    </Routes>
+        </Route>
+      </Routes>
+    </>
   );
 }

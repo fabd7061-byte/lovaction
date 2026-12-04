@@ -271,7 +271,7 @@ export default function DashboardLayout({ variant = "member" }) {
     <div className="flex h-full flex-col bg-ink">
       <div className="flex h-[76px] shrink-0 items-center justify-between border-b border-white/[0.06] px-5">
         <Link to="/" aria-label="Lovaction Ministries">
-          <Logo size={36} theme="dark" showMotto={false} compact />
+          <Logo size={36} theme="dark" showMotto={false} compact showName />
         </Link>
         {drawer && (
           <button

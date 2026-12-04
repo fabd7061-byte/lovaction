@@ -349,12 +349,6 @@ export default {
   "login.submitting": "Birinjira…",
   "login.noAccount": "Nturi umunyamuryango?",
   "login.apply": "Saba kwifatanya",
-  "login.demoTitle": "Konti z'igerageza",
-  "login.demoHint": "Koresha izi konti ugenzure urubuga, cyangwa injira na konti yawe.",
-  "login.founderDemo": "Uwashinze",
-  "login.adminDemo": "Umuyobozi",
-  "login.memberDemo": "Umunyamuryango",
-  "login.fill": "Koresha iyi konti",
   "login.error": "Ntitwashoboye kukwinjiza.",
 
   "footer.explore": "Reba",

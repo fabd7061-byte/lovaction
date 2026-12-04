@@ -19,27 +19,6 @@ import { useToast } from "../../context/ToastContext.jsx";
 import { apiError } from "../../services/api.js";
 import usePageMeta from "../../utils/usePageMeta.js";
 
-const DEMO = [
-  {
-    key: "founderDemo",
-    identifier: "founder@lovaction.org",
-    password: "Founder@2026",
-    tone: "border-gold/30 bg-gold/[0.08] text-gold-dark",
-  },
-  {
-    key: "adminDemo",
-    identifier: "admin@lovaction.org",
-    password: "Admin@2026",
-    tone: "border-crimson/20 bg-crimson/[0.05] text-crimson",
-  },
-  {
-    key: "memberDemo",
-    identifier: "jean.mugisha@lovaction.org",
-    password: "Member@2026",
-    tone: "border-ink/10 bg-white text-ink/55",
-  },
-];
-
 const HERO_IMAGE =
   "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1200&q=80";
 
@@ -229,40 +208,6 @@ export default function Login() {
               {t("login.apply")}
             </Link>
           </p>
-
-          <div className="mt-8 rounded-2xl border border-ink/[0.07] bg-white p-4 shadow-soft">
-            <div className="flex items-center justify-between">
-              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-ink/40">
-                {t("login.demoTitle")}
-              </p>
-              <span className="rounded-full bg-gold/10 px-2 py-0.5 text-[8.5px] font-bold uppercase tracking-[0.1em] text-gold-dark">
-                Demo
-              </span>
-            </div>
-            <p className="mt-1.5 text-[10.5px] leading-relaxed text-ink/35">{t("login.demoHint")}</p>
-            <div className="mt-3 space-y-1.5">
-              {DEMO.map((account) => (
-                <button
-                  key={account.key}
-                  type="button"
-                  onClick={() => {
-                    setIdentifier(account.identifier);
-                    setPassword(account.password);
-                    setError("");
-                  }}
-                  className={`flex w-full items-center justify-between gap-3 rounded-xl border px-3.5 py-2.5 text-left transition hover:-translate-y-0.5 hover:shadow-sm ${account.tone}`}
-                >
-                  <span>
-                    <span className="block text-[11px] font-semibold">{t(`login.${account.key}`)}</span>
-                    <span className="mt-0.5 block text-[9.5px] opacity-60">{account.identifier}</span>
-                  </span>
-                  <span className="shrink-0 text-[9px] font-semibold uppercase tracking-[0.1em] opacity-60">
-                    {t("login.fill")}
-                  </span>
-                </button>
-              ))}
-            </div>
-          </div>
 
           <p className="mt-5 flex items-center justify-center gap-1.5 text-[10px] text-ink/30">
             <ShieldCheck size={12} /> {t("login.secureNote")}

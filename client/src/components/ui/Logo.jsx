@@ -30,16 +30,24 @@ export default function Logo({
   theme = "dark",
   compact = false,
   showMotto = true,
+  showName = false,
   size = 44,
   className = "",
 }) {
   return (
-    <img
-      src="/images/lovaction-logo.png"
-      alt="Lovaction Ministries"
-      width={size}
-      height={size}
-      className={`shrink-0 object-contain ${className}`}
-    />
+    <span className="inline-flex items-center gap-2.5">
+      <img
+        src="/images/lovaction-logo.png"
+        alt="Lovaction Ministries"
+        width={size}
+        height={size}
+        className={`shrink-0 object-contain ${className}`}
+      />
+      {showName && (
+        <span className="whitespace-nowrap font-display text-[15px] font-semibold tracking-[-0.02em] text-cream sm:text-[17px]">
+          Lovaction Ministries
+        </span>
+      )}
+    </span>
   );
 }
